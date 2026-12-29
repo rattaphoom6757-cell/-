@@ -138,7 +138,7 @@ function showThankScene() {
   );
 
   addButton(
-    "ยังไม่ใช่ตอนนี้ ขอคลิปใหม่ก่อน",
+    "ยังไม่ใช่ตอนนี้ ขอคิดใหม่ก่อน",
     "btn-secondary",
     showScene1
   );
