@@ -126,7 +126,7 @@ function showThankScene() {
   storyText.textContent = "คาปิบาร่า: ขอบคุณครับบบ";
 
   addButton(
-    "ช่วยตอบกลับหน่อยได้ไหมครับรออยู่🙏😭",
+    "ช่วยตอบกลับหน่อยได้ไหมครับจะตายแล้ว",
     "btn-primary",
     () => {
       if (REPLY_URL) {
@@ -135,6 +135,12 @@ function showThankScene() {
         storyText.textContent = "คาปิบาร่า: แคปหน้าจอนี้แล้วส่งกลับไปในแชตเลยนะ!";
       }
     }
+  );
+
+  addButton(
+    "ยังไม่ใช่ตอนนี้ ขอคลิปใหม่ก่อน",
+    "btn-secondary",
+    showScene1
   );
 }
 
