@@ -1,13 +1,46 @@
 const COURT_IMG = "https://i.postimg.cc/FKYwXd0Y/1798546486025.jpg";
 const CRY_GIF   = "https://i.postimg.cc/15KkGZ9p/1798548088331.gif";
 const THANK_GIF = "https://i.postimg.cc/C1qykB1Y/1798547985800.gif";
+const REPLY_URL = "https://www.instagram.com/rattaphoomchimram?evlk=MXh3cml0Y2V5cnVqMg==";
 
 const sceneImg = document.getElementById("sceneImg");
 const storyText = document.getElementById("storyText");
 const actions = document.getElementById("actions");
 const runBtn = document.getElementById("runBtn");
+const imageContainer = document.querySelector(".image-container");
 
-sceneImg.src = COURT_IMG;
+const errorNote = document.createElement("div");
+errorNote.className = "img-error";
+errorNote.hidden = true;
+imageContainer.appendChild(errorNote);
+
+// พรีโหลดรูป/GIF ตั้งแต่อยู่ฉากแรก ลดอาการกดแล้วไม่ขึ้น
+[COURT_IMG, CRY_GIF, THANK_GIF].forEach((url) => {
+  const pre = new Image();
+  pre.src = url;
+});
+
+function setSceneMedia(url, altText) {
+  errorNote.hidden = true;
+  errorNote.textContent = "";
+  sceneImg.hidden = false;
+  sceneImg.alt = altText;
+
+  sceneImg.onload = () => {
+    errorNote.hidden = true;
+    sceneImg.hidden = false;
+  };
+
+  sceneImg.onerror = () => {
+    sceneImg.hidden = true;
+    errorNote.hidden = false;
+    errorNote.textContent = `โหลดรูปไม่สำเร็จ: ${url}`;
+  };
+
+  // เคลียร์ก่อนแล้วค่อยใส่ใหม่ เพื่อให้ GIF เริ่มเล่นและไม่ค้างเฟรมเดิม
+  sceneImg.removeAttribute("src");
+  sceneImg.src = url;
+}
 
 const positions = [
   { top: "18px", left: "18px", right: "auto", bottom: "auto" },
@@ -35,7 +68,7 @@ function addButton(label, className, onClick) {
 // ฉากที่ 1
 function showScene1() {
   clearButtons();
-  sceneImg.src = COURT_IMG;
+  setSceneMedia(COURT_IMG, "ศาลคาปิบาร่า");
   storyText.textContent = "ในจักรวาลแห่งหนึ่งที่เต็มไปด้วยคาปิบาร่า...";
   addButton("ต่อไป", "btn-primary", showScene2);
 }
@@ -59,7 +92,7 @@ function showScene3() {
 // ฉากที่ 4 (ไม่ให้อภัย -> เปลี่ยนเป็น GIF ร้องไห้ + ปุ่มย้ายที่)
 function showCryScene() {
   clearButtons();
-  sceneImg.src = CRY_GIF;
+  setSceneMedia(CRY_GIF, "คาปิบาร่าร้องไห้");
   storyText.textContent = "คาปิบาร่า: แงงงงงงงงงง😭";
 
   addButton(
@@ -89,9 +122,20 @@ runBtn.addEventListener("click", () => {
 // ฉากจบเมื่อให้อภัย (ทั้งจากฉาก 3 และฉาก 4)
 function showThankScene() {
   clearButtons();
-  sceneImg.src = THANK_GIF;
+  setSceneMedia(THANK_GIF, "คาปิบาร่าขอบคุณ");
   storyText.textContent = "คาปิบาร่า: ขอบคุณครับบบ";
-  addButton("เล่นใหม่อีกครั้ง", "btn-secondary", showScene1);
+
+  addButton(
+    "ช่วยตอบกลับหน่อยได้ไหมครับรออยู่🙏😭",
+    "btn-primary",
+    () => {
+      if (REPLY_URL) {
+        window.open(REPLY_URL, "_blank", "noopener,noreferrer");
+      } else {
+        storyText.textContent = "คาปิบาร่า: แคปหน้าจอนี้แล้วส่งกลับไปในแชตเลยนะ!";
+      }
+    }
+  );
 }
 
 showScene1();
